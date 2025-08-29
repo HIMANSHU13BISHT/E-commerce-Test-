@@ -1,0 +1,53 @@
+<%- layout('/layouts/boilerplate') -%>
+
+<section class="container">
+    <h1 class="display-6 mb-3">My Cart</h1>
+        <div class="row mb-3">
+            <div class="col-lg-8 ">
+                <% for( let item of user.cart) { %>
+                    <div class="card mb-3 " style="max-width: 640px;">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                             <img src="<%= item.productId.image %>" class="img-fluid rounded-start" alt="..."> 
+                        </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                          <h5 class="card-title d-flex justify-content-between align-items-center">
+                          <span><%= item.productId.title %></span>
+                          <form class="d-inline" action="/user/<%= item.productId._id %>?_method=DELETE" method="post">
+                            <button style="border: none; background:none;"><i class="fa-solid fa-xmark btn"></i></button>
+                          </form>
+                        </h5> 
+                          <p class="card-text"><%= item.productId.description.slice(0, 40) %></p>
+                          <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                            <div>
+                                <form class="d-inline" action="/user/<%= item.productId._id %>/remove" method="post">
+                                    <button class="btn btn-sm bg-primary text-light">-</button>
+                                </form>
+                                <p class="d-inline"><%= item.quantity %></p>
+                                <form class="d-inline" action="/user/<%= item.productId._id %>/add" method="post">
+                                    <button class="btn btn-sm bg-primary text-light">+</button>
+                               </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <% } %>
+         
+        </div>
+        <div class="col-lg-4">
+            <ul class="list-group">
+                <% for( let item of user.cart) { %>
+                    <li class="list-group-item">
+                        <span class="fw-bold"><%= item.productId.title %></span> -
+                        <span>$ <%= item.productId.price %></span> x
+                        <span><%= item.quantity %></span>
+                    </li>
+                <% } %>
+                    <li class="list-group-item" ><span class="fw-bold">TotalAmount: $<%= totalAmount %></span></li>
+            </ul>
+            <button class="btn btn-sm btn-success mt-3">Checkout</button>
+        </div>
+    </div>
+</section>

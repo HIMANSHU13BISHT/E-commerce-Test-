@@ -1,0 +1,25 @@
+<%- layout('/layouts/boilerplate') -%>
+    
+    <div class="row">
+        <div class="col-12 col-md-6 mx-auto">
+            <form class="needs-validation" action="/products" method="post" novalidate>
+                <div class="mb-3">
+                  <label for="product-name" class="form-label">Product Name</label>
+                  <input name="title" type="text" class="form-control " id="product-name" aria-describedby="emailHelp" required>
+                </div>
+                <div class="mb-3">
+                  <label for="image-inp" class="form-label">Image Link</label>
+                  <input name="image" type="text" class="form-control" id="image-inp" required>
+                </div>
+                <div class="mb-3">
+                  <label for="price-inp" class="form-label">Price</label>
+                  <input name="price" type="text" class="form-control" id="price-inp" required>
+                </div>
+                <div class="mb-3">
+                  <label for="desc-inp" class="form-label">Description</label>
+                  <textarea class="form-control" name="description" id="desc-inp" cols="30" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary">Submit</button>
+              </form>   
+        </div>
+    </div>
